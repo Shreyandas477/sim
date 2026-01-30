@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ultimate 3D Rocket Simulator Pro</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div id="panel">
+    <h2>Ultimate 3D Rocket Simulator Pro</h2>
+    <div id="tabs">
+        <div class="tab active" data-tab="rocket">Rocket</div>
+        <div class="tab" data-tab="env">Environment</div>
+        <div class="tab" data-tab="physics">Physics</div>
+        <div class="tab" data-tab="viz">Visualization</div>
+    </div>
+
+    <div id="rocket" class="tabContent active">
+        <label>Engine</label>
+        <select id="engineSelect">
+            <option value="C6">Estes C6</option>
+            <option value="D12">Estes D12</option>
+            <option value="Merlin">Merlin 1D</option>
+            <option value="RS25">RS-25</option>
+        </select>
+        <label>Fuel Mass (kg)</label><input type="range" id="fuel" min="10" max="300" value="120">
+        <label>Dry Mass (kg)</label><input type="range" id="dryMass" min="10" max="150" value="80">
+        <label>Length (m)</label><input type="range" id="length" min="3" max="15" value="8">
+        <label>Diameter (m)</label><input type="range" id="diameter" min="0.3" max="2" step="0.05" value="0.7">
+    </div>
+
+    <div id="env" class="tabContent">
+        <label>Launch Angle (°)</label><input type="range" id="launchAngle" min="-10" max="10" value="0">
+        <label>Wind Layer 1 Speed (m/s)</label><input type="range" id="wind1" min="-20" max="20" value="5">
+        <label>Wind Layer 2 Speed (m/s)</label><input type="range" id="wind2" min="-20" max="20" value="-10">
+        <label>Wind Layer 3 Speed (m/s)</label><input type="range" id="wind3" min="-20" max="20" value="25">
+    </div>
+
+    <div id="physics" class="tabContent">
+        <label>Drag Coefficient (Cd)</label><input type="range" id="cd" min="0.2" max="1.5" step="0.05" value="0.6">
+        <label>Lift Coefficient (Cl)</label><input type="range" id="cl" min="0" max="1.2" step="0.05" value="0.05">
+        <label>COM Offset (m)</label><input type="range" id="com" min="-2" max="2" step="0.05" value="0.2">
+        <label>CP Offset (m)</label><input type="range" id="cp" min="-2" max="2" step="0.05" value="0.9">
+    </div>
+
+    <div id="viz" class="tabContent">
+        <label>Trajectory Path Visible</label>
+        <select id="trajVis">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select>
+    </div>
+
+    <div style="margin-top:6px;">
+        <button onclick="start()">▶ Start</button>
+        <button onclick="pause()">⏸ Pause</button>
+        <button onclick="reset()">🔄 Reset</button>
+    </div>
+
+    <div id="telemetry"></div>
+    <canvas id="chart"></canvas>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
